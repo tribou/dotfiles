@@ -30,6 +30,8 @@ tmux = "latest"
 herdr = "latest"
 opencode = "latest"
 aws-cli = "latest"
+sops = "latest"
+rtk = "latest"
 terraform = "latest"
 ffmpeg = "latest"
 "pipx:fb-idb" = { version = "latest", os = ["macos"] }

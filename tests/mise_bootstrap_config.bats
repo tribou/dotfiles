@@ -96,6 +96,12 @@ dotfile_entries() {
   grep -qxF '"pipx:fb-idb" = { version = "latest", os = ["macos"] }' "$GLOBAL"
 }
 
+@test "global config owns rtk and sops as mise tools" {
+  for tool in rtk sops; do
+    grep -qE "^${tool}[[:space:]]*=[[:space:]]*\"latest\"" "$GLOBAL" || fail "global config lacks $tool"
+  done
+}
+
 @test "global config installs the Rex cask on macOS" {
   grep -qxF '"brew-cask:rex-app" = { version = "latest", os = "macos" }' "$GLOBAL"
 }
