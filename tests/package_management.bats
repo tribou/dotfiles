@@ -54,19 +54,17 @@ setup() {
   for tool in terraform-ls navi tlrc tfenv; do
     grep -qE "^#[[:space:]]+${tool}[[:space:]]*=" "$mise_optional"
   done
-  for formula in nmap tree dos2unix tidy-html5 ngrok tor rename renameutils vimpager; do
+  for formula in nmap tree dos2unix tidy-html5 cmake tor rename renameutils vimpager; do
     case "$formula" in
-      ngrok|tor|rename|renameutils|vimpager)
-        local key="${formula}"
-        [ "$formula" = ngrok ] && key="ngrok/ngrok/ngrok"
-        grep -qF "\"brew:${key}\" = { version = \"latest\", os = \"macos/arm64\" }" "$mise_optional"
+      tor|rename|renameutils|vimpager)
+        grep -qF "\"brew:${formula}\" = { version = \"latest\", os = \"macos/arm64\" }" "$mise_optional"
         ;;
       *)
         grep -qF "\"brew:${formula}\" = \"latest\"" "$mise_optional"
         ;;
     esac
   done
-  for cask in firefox bruno balenaetcher appcleaner imageoptim cmake font-fira-code-nerd-font font-fontawesome; do
+  for cask in firefox bruno balenaetcher appcleaner imageoptim ngrok font-fira-code-nerd-font font-fontawesome; do
     grep -qE "^# \"brew-cask:${cask}\" = " "$mise_optional" || fail "optional cask $cask"
   done
   # Now installed by default from mise-config.toml.

@@ -5,6 +5,8 @@ node = "lts"
 ruby = "4"
 python = { version = "latest", postinstall = "python -m pip install --upgrade pynvim" }
 go = "latest"
+uv = "latest"
+pipx = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 rust = "stable"
 bun = "latest"
@@ -28,6 +30,9 @@ tmux = "latest"
 herdr = "latest"
 opencode = "latest"
 aws-cli = "latest"
+terraform = "latest"
+ffmpeg = "latest"
+"pipx:fb-idb" = { version = "latest", os = ["macos"] }
 "npm:corepack" = "latest"
 "npm:eas-cli" = "latest"
 "npm:eslint_d" = "latest"
@@ -91,6 +96,8 @@ aws-cli = "latest"
 # Launcher. adopt takes over an existing Raycast.app instead of replacing it,
 # which would reset its Accessibility grant (needed for window management).
 "brew-cask:raycast" = { version = "latest", os = "macos", adopt = true }
+# Terminal multiplexer with persistent sessions.
+"brew-cask:rex-app" = { version = "latest", os = "macos" }
 
 [env]
 # hook-env rebuilds PATH as tool dirs + the PATH saved at activation on every

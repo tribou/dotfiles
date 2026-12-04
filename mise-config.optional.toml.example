@@ -11,7 +11,7 @@
 
 [tools]
 # terraform-ls = "latest"  # ubi backend (HashiCorp terraform-ls GitHub releases)
-# navi = "latest"          # ubi backend (cheatsheet tool)
+# navi = "latest"          # ubi backend (cheatsheet tool); no darwin/arm64 build, use "brew:navi" there
 # tlrc = "latest"          # ubi/cargo backend (tldr client)
 # tfenv = "latest"
 
@@ -20,7 +20,7 @@
 # "brew:tree" = "latest"
 # "brew:dos2unix" = "latest"
 # "brew:tidy-html5" = "latest"
-# "brew:ngrok/ngrok/ngrok" = { version = "latest", os = "macos/arm64" }
+# "brew:cmake" = "latest"
 # "brew:tor" = { version = "latest", os = "macos/arm64" }
 # "brew:rename" = { version = "latest", os = "macos/arm64" }
 # "brew:renameutils" = { version = "latest", os = "macos/arm64" }
@@ -30,7 +30,7 @@
 # "brew-cask:balenaetcher" = { version = "latest", os = "macos" }
 # "brew-cask:appcleaner" = { version = "latest", os = "macos" }
 # "brew-cask:imageoptim" = { version = "latest", os = "macos" }
-# "brew-cask:cmake" = { version = "latest", os = "macos" }
+# "brew-cask:ngrok" = { version = "latest", os = "macos" }
 # "brew-cask:font-fira-code-nerd-font" = "latest"
 # "brew-cask:font-fontawesome" = "latest"
 # Ghostty on Linux (macOS gets it from the core config). Arch packages it;

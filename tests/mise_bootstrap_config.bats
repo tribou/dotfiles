@@ -16,7 +16,7 @@ dotfile_entries() {
   for path in roles playbook.yml requirements.yml ansible.cfg inventory Brewfile.optional.example; do
     [ ! -e "$REPO_ROOT/$path" ]
   done
-  ! grep -qE '^(ansible|uv|pipx)[[:space:]]*=' "$GLOBAL"
+  ! grep -qE '^ansible[[:space:]]*=' "$GLOBAL"
   ! grep -rqiE 'ansible-playbook|ansible-galaxy' "$REPO_ROOT/bootstrap.sh" "$REPO_ROOT/justfile" \
     "$REPO_ROOT/docker-compose.yml" "$REPO_ROOT/.github/workflows" "$REPO_ROOT/scripts/verify_mise_tools.sh"
 }
@@ -87,6 +87,17 @@ dotfile_entries() {
 @test "global config owns rust and gopls as mise tools" {
   grep -qE '^rust[[:space:]]*=[[:space:]]*"stable"$' "$GLOBAL"
   grep -qF '"go:golang.org/x/tools/gopls" = "latest"' "$GLOBAL"
+}
+
+@test "global config owns uv, pipx, ffmpeg, terraform, and a macOS-only fb-idb" {
+  for tool in uv pipx ffmpeg terraform; do
+    grep -qE "^${tool}[[:space:]]*=[[:space:]]*\"latest\"" "$GLOBAL" || fail "global config lacks $tool"
+  done
+  grep -qxF '"pipx:fb-idb" = { version = "latest", os = ["macos"] }' "$GLOBAL"
+}
+
+@test "global config installs the Rex cask on macOS" {
+  grep -qxF '"brew-cask:rex-app" = { version = "latest", os = "macos" }' "$GLOBAL"
 }
 
 @test "optional macOS casks are mise brew-cask packages, opt-in via the optional drop-in" {
