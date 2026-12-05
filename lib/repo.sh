@@ -62,10 +62,17 @@ EOF
   # --push automatically pushes the initial commit
   gh repo create "tribou/$1" --private --source=. --remote=origin --push || return 1
 
+  echo "✅ Created https://github.com/tribou/$1 and synced locally."
+  echo "👉 To install AI agent skills, run: add-agent-skills"
+}
+
+# Install AI agent skills (all obra/superpowers + most tribou/dotfiles) into
+# the current repo for opencode and Claude Code, then commit and push them.
+function add-agent-skills()
+{
   # Handle bug where claude skills don't install without the directory
   mkdir -p .claude/skills
 
-  # 5. Install AI agent skills (all obra/superpowers + most tribou/dotfiles)
   if npx --yes skills@latest add obra/superpowers \
         --skill '*' --agent opencode --agent claude-code -y \
      && npx --yes skills@latest add tribou/dotfiles \
@@ -78,7 +85,6 @@ EOF
     git push || return 1
   else
     echo "⚠️  Skill installation failed. Install manually with 'npx skills@latest add obra/superpowers'."
+    return 1
   fi
-
-  echo "✅ Created https://github.com/tribou/$1 and synced locally."
 }
