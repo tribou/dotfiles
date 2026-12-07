@@ -92,7 +92,7 @@ setup() {
   refute_output --partial "Created https://github.com"
 }
 
-@test "add-agent-skills: installs all obra/superpowers and most tribou/dotfiles skills" {
+@test "add-agent-skills: installs every tribou/skills skill" {
   run bash -c "
     cd \"\$(mktemp -d)\"
     . '$REPO_ROOT/lib/_shared.sh'
@@ -103,16 +103,9 @@ setup() {
     [ -d .claude/skills ] || echo 'NO SKILLS DIR'
   "
   assert_success
-  assert_output --partial "npx --yes skills@latest add obra/superpowers"
-  assert_output --partial "--agent opencode --agent claude-code -y"
-  assert_output --partial "npx --yes skills@latest add tribou/dotfiles"
-  assert_output --partial "--skill brainstorming-to-issue"
-  assert_output --partial "--skill issue-to-plan"
-  assert_output --partial "--skill organize-ai-context"
-  assert_output --partial "--skill plan-to-implementation"
-  assert_output --partial "--skill prd"
-  assert_output --partial "--skill session-outline"
-  refute_output --partial "blending-textured-backgrounds"
+  assert_output --partial "npx --yes skills@latest add tribou/skills --skill * --agent opencode --agent claude-code -y"
+  refute_output --partial "obra/superpowers"
+  refute_output --partial "tribou/dotfiles"
   refute_output --partial "NO SKILLS DIR"
 }
 

@@ -66,9 +66,13 @@ fixture_plan() {
 }
 
 @test "test_changed: a covers header wins over the no-unit-tests list" {
-  plan_for skills/session-outline/SKILL.md
+  make_fixture_repo
+  mkdir -p "$FIXTURE/skills/x"
+  echo '# x' > "$FIXTURE/skills/x/SKILL.md"
+  printf '# covers: skills/x/*\n@test "x" { true; }\n' > "$FIXTURE/tests/x.bats"
+  run bash -c 'cd "$1" && shift && "$0" --list "$@"' "$SCRIPT" "$FIXTURE" skills/x/SKILL.md
   assert_success
-  assert_line "unit tests/session_outline.bats"
+  assert_line "unit tests/x.bats"
   refute_line "unit all"
 }
 

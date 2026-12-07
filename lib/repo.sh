@@ -66,25 +66,20 @@ EOF
   echo "👉 To install AI agent skills, run: add-agent-skills"
 }
 
-# Install AI agent skills (all obra/superpowers + most tribou/dotfiles) into
-# the current repo for opencode and Claude Code, then commit and push them.
+# Install the tstack AI agent skills (every skill in tribou/skills) into the
+# current repo for opencode and Claude Code, then commit and push them.
 function add-agent-skills()
 {
   # Handle bug where claude skills don't install without the directory
   mkdir -p .claude/skills
 
-  if npx --yes skills@latest add obra/superpowers \
-        --skill '*' --agent opencode --agent claude-code -y \
-     && npx --yes skills@latest add tribou/dotfiles \
-        --skill brainstorming-to-issue --skill issue-to-plan \
-        --skill organize-ai-context --skill plan-to-implementation \
-        --skill prd --skill session-outline \
-        --agent opencode --agent claude-code -y; then
+  if npx --yes skills@latest add tribou/skills \
+        --skill '*' --agent opencode --agent claude-code -y; then
     git add -A || return 1
     git commit -m "Add AI agent skills" || return 1
     git push || return 1
   else
-    echo "⚠️  Skill installation failed. Install manually with 'npx skills@latest add obra/superpowers'."
+    echo "⚠️  Skill installation failed. Install manually with 'npx skills@latest add tribou/skills'."
     return 1
   fi
 }
